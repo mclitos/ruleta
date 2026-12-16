@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="es" class="dark"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruleta circular · Ruleta de rifas</title>
+<style>
+:root {
+  --bg: #f4f1ea;
+  --bg-soft: #ece6d9;
+  --surface: #fffdf8;
+  --surface-2: #f3eee3;
+  --line: #e3dbcc;
+  --ink: #191532;
+  --ink-soft: #635c7c;
+  --accent: #f2b400;
+  --accent-ink: #221900;
+  --danger: #d92d43;
+  --reel-bg: #e9e2d3;
+  --reel-shade: rgba(25, 21, 50, 0.22);
+  --grid: rgba(25, 21, 50, 0.055);
+  --glow-a: rgba(124, 58, 237, 0.18);
+  --glow-b: rgba(225, 29, 46, 0.14);
+  --glow-c: rgba(242, 180, 0, 0.24);
+  --veil: rgba(25, 21, 50, 0.55);
+}
+
+.dark {
+  --bg: #070714;
+  --bg-soft: #0a0a1c;
+  --surface: #101026;
+  --surface-2: #17172f;
+  --line: #292948;
+  --ink: #f6f4ff;
+  --ink-soft: #a29ec6;
+  --accent: #ffcf3f;
+  --accent-ink: #1d1500;
+  --danger: #ff5c72;
+  --reel-bg: #08081a;
+  --reel-shade: rgba(0, 0, 0, 0.65);
+  --grid: rgba(255, 255, 255, 0.045);
+  --glow-a: rgba(124, 58, 237, 0.42);
+  --glow-b: rgba(225, 29, 46, 0.28);
+  --glow-c: rgba(255, 207, 63, 0.18);
+  --veil: rgba(3, 3, 12, 0.7);
+}
+
+
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;color:var(--ink);background:var(--bg);font:500 16px system-ui,sans-serif}
+.casino{background:radial-gradient(ellipse at 50% 44%,var(--glow-a),transparent 60%),var(--bg)}
+header,main{width:min(92%,1160px);margin:auto}
+header,nav,.brand,.meta,li{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.meta,li{justify-content:space-between}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:.06em}
+svg{background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:8px}
+small,.meta,li span{color:var(--ink-soft);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+button{cursor:pointer;color:inherit;background:var(--surface);border:1px solid var(--line);font:700 15px system-ui;min-height:44px;padding:10px 18px;border-radius:12px}
+button:hover{border-color:var(--ink-soft)}button:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+main{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:28px;align-items:start;padding:6vh 0}
+section,aside,dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,36px);min-width:0}
+section{text-align:center}h1{font-size:clamp(28px,3vw,46px);letter-spacing:-.045em;margin:20px 0 28px;line-height:1.1;overflow-wrap:anywhere}
+h2{font-size:22px;letter-spacing:-.03em;margin:0 0 24px}ol{list-style:none;padding:0;margin:0;max-height:320px;overflow:auto}
+li{padding:16px 0;border-top:1px solid var(--line);font-weight:700}li:first-child{display:grid;gap:6px;padding:20px;border:0;border-radius:16px;background:var(--surface-2);font-size:22px;margin-bottom:14px}
+label,.tag{font-size:11px;letter-spacing:.18em;font-weight:800;text-transform:uppercase;color:var(--ink-soft)}
+#spin{display:block;margin:28px auto 14px;background:var(--accent);color:var(--accent-ink);width:100%;font-size:21px;border-radius:16px;min-height:66px;font-weight:850}
+#spin:disabled{cursor:wait}#spin:active{transform:scale(.99)}
+.reel{--step:clamp(74px,8vw,106px);height:calc(3 * var(--step));overflow:hidden;position:relative;border-radius:24px;background:var(--reel-bg);box-shadow:inset 0 30px 40px -26px var(--reel-shade),inset 0 -30px 40px -26px var(--reel-shade)}
+#strip div{height:var(--step);display:grid;place-items:center;font-size:clamp(20px,3.2vw,44px);font-weight:850;letter-spacing:-.04em;padding:0 20px}
+.reel:after{content:'';position:absolute;inset:33.333% 0;background:var(--glow-c);border-block:2px solid var(--accent);pointer-events:none}
+.premium #strip div{color:var(--ink-soft)}.premium #strip .center{color:var(--ink);background:var(--surface)}
+.casino main{display:block;max-width:900px;padding-top:3vh}.casino section{background:none;border:none;padding:16px 0}
+.casino .meta{justify-content:center;gap:24px}.casino h1{margin:10px 0 22px}.casino #spin{max-width:460px;box-shadow:0 6px 0 #f5b800,0 12px 52px var(--glow-c)}
+.casino #strip div{border:5px solid var(--reel-bg);border-radius:24px;transform:perspective(700px) rotateX(16deg) scale(.92);background:var(--surface-2);color:var(--ink-soft)}
+.casino #strip .center{background:linear-gradient(105deg,#8e1f3f,#e11d2e,#8e1f3f);color:var(--ink);transform:none;border:2px solid var(--accent);font-size:clamp(23px,4vw,54px)}
+.casino .reel:after{content:'▶';text-align:left;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:none;border:0;color:var(--accent);font-size:20px}
+.casino aside{padding:18px 24px;display:flex;align-items:center;gap:24px}.casino h2{margin:0;font-size:16px}.casino ol{display:flex;gap:28px;overflow:auto;flex:1}.casino li{display:grid;border:none;padding:6px 12px;white-space:nowrap;font-size:16px;margin:0;gap:3px}
+.circular main{grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);align-items:center;padding:3vh 0}.circular section{border:none;background:none;padding:8px}.circular #spin{max-width:360px}.circular .meta{justify-content:center;gap:24px}
+.wheel{position:relative;width:min(100%,50vh,510px);margin:auto;container-type:inline-size}
+#disk{overflow:hidden;aspect-ratio:1;border-radius:50%;border:8px solid var(--accent);box-shadow:0 0 0 6px var(--surface-2),0 0 72px var(--glow-a);position:relative}
+#disk span{position:absolute;inset:0;display:block;padding-top:7%;font-weight:850;font-size:4cqw;color:var(--ink)}
+.wheel:before,.wheel:after{position:absolute;left:50%;transform:translateX(-50%);background:var(--accent);content:'';z-index:1}
+.wheel:before{width:9%;height:10%;top:-3%;clip-path:polygon(0 0,100% 0,50% 100%)}
+.wheel:after{content:'✦';top:50%;transform:translate(-50%,-50%);width:23%;aspect-ratio:1;border:6px solid var(--surface);border-radius:50%;display:grid;place-items:center;color:var(--accent-ink);font-size:10cqw}
+.won h1{color:var(--accent)}.premium .won h1{color:#8e1f3f}
+dialog{width:min(90vw,420px)}dialog::backdrop{background:var(--veil)}dialog p{line-height:1.7}
+@media(max-width:780px){main,.circular main{display:block;padding:22px 0}aside{margin-top:22px}header{padding:14px 0}.casino aside{display:block}.casino ol{margin-top:12px}.brand{font-size:14px}.casino .reel:after{font-size:12px;padding:4px}nav{width:100%;justify-content:space-between}.wheel{width:min(95%,410px)}}
+</style>
+<body class="circular">
+<header><div class="brand"><svg aria-hidden="true" width="40" height="40" viewBox="0 0 24 24"><path d="M6 5h12M2 12h20M6 19h12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>RULETA DE RIFAS</div>
+<nav><small>Demo · Ruleta circular</small><button id="people">Participantes (8)</button><button id="reset">Reiniciar</button></nav></header>
+<main><section><div class="meta"><span id="round">Ronda 3</span><span>8 en juego · Con repetición</span></div>
+<h1 aria-live="polite" id="result">Listo para sortear</h1>
+<div aria-hidden="true"><div class="wheel"><div id="disk"></div></div></div>
+<button id="spin">✦ &nbsp; Girar ruleta</button><small>Presioná Espacio para girar</small></section>
+<aside><h2>Ganadores</h2><ol id="history"></ol></aside></main>
+<dialog aria-labelledby="heading"><h2 id="heading">Participantes de ejemplo</h2><p id="list"></p><form method="dialog"><button>Cerrar</button></form></dialog>
+<script>
+const names=['Camila Torres','Santiago Vega','Lucía Herrera','Mateo Fernández','Valentina Ríos','Mía Delgado','Joaquín Medina','Sofía Navarro'];
+const $=id=>document.getElementById(id), dialog=document.querySelector('dialog');
+$('list').textContent=names.join(' · ');
+$('people').onclick=()=>dialog.showModal();
+const disk=$('disk'), strip=$('strip'), spin=$('spin'), section=document.querySelector('section');
+let current, winners;
+if(disk){
+  const colors=['#8e1f3f','#2563eb','#7c3aed','#e11d2e'];
+  disk.style.background='conic-gradient(from -22.5deg,'+names.map((_,i)=>colors[i%4]+' '+i*45+'deg '+(i+1)*45+'deg').join(',')+')';
+  names.forEach((name,i)=>{let label=document.createElement('span');label.style.transform='rotate('+i*45+'deg)';label.textContent=name.split(' ')[0];disk.append(label)});
+}
+function draw(steps=0){
+  if(!strip)return;
+  strip.replaceChildren();
+  for(let j=-1;j<=steps+1;j++){
+    const row=document.createElement('div');row.textContent=names[(current+j+8)%8];
+    if(j===steps)row.className='center';strip.append(row);
+  }
+}
+function historyList(){
+  $('history').replaceChildren(...winners.map((index,i)=>{
+    const item=document.createElement('li'),label=document.createElement('span');
+    label.textContent=(i?'':'Último ganador · ')+'Ronda '+(winners.length-i);
+    item.append(label,names[index]);return item;
+  }));
+}
+function reset(){
+  current=disk?0:1;winners=[4,3];section.classList.remove('won');
+  $('round').textContent='Ronda 3';$('result').textContent='Listo para sortear';
+  if(disk)disk.style.transform='none';draw();historyList();
+}
+$('reset').onclick=reset;reset();
+spin.onclick=async()=>{
+  const target=crypto.getRandomValues(new Uint32Array(1))[0]%8;
+  const steps=16+(target-current+8)%8;
+  spin.disabled=$('reset').disabled=true;spin.textContent='Girando…';
+  section.classList.remove('won');$('result').textContent='Sorteando…';
+  $('round').textContent='Ronda '+(winners.length+1);
+  draw(steps);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const frames=disk?['rotate('+(-current*45)+'deg)','rotate('+(-current*45-steps*45)+'deg)']:['translateY(0)','translateY('+(-100*steps/(steps+3))+'%)'];
+    await (disk||strip).animate(frames.map(transform=>({transform})),{duration:3000+Math.random()*2000,easing:'cubic-bezier(.09,.72,.05,1)'}).finished;
+  }
+  current=target;if(disk)disk.style.transform='rotate('+(-45*target)+'deg)';draw();
+  section.classList.add('won');$('result').textContent='¡Ganó '+names[target]+'!';
+  winners.unshift(target);historyList();$('history').scrollTop=0;
+  spin.disabled=$('reset').disabled=false;spin.textContent='Volver a girar';spin.focus({preventScroll:true});
+};
+document.addEventListener('keydown',event=>{
+  if(event.code==='Space'&&!event.repeat&&!dialog.open&&event.target===document.body){event.preventDefault();spin.click()}
+});
+</script></body></html>

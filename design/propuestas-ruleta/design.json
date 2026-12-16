@@ -1,0 +1,27 @@
+{
+  "title": "Ruleta de rifas",
+  "brief": "Compará tres maneras de presentar el sorteo. Probá un giro, consultá participantes o reiniciá la demo.",
+  "artboards": [
+    {
+      "file": "01-casino.html",
+      "title": "Casino moderno",
+      "tradeoff": "El rodillo ocupa el escenario; el historial queda debajo.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "02-premium.html",
+      "title": "Minimalista premium",
+      "tradeoff": "Historial y sorteo a la vista, con menos efectos para el público.",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "03-circular.html",
+      "title": "Ruleta circular",
+      "tradeoff": "Se ve cada opción a la vez; los nombres largos necesitan más espacio.",
+      "width": 1440,
+      "height": 900
+    }
+  ]
+}
