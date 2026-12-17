@@ -110,6 +110,12 @@ export function inkFor(hex) {
   return contrastDark >= contrastWhite ? DARK_INK : LIGHT_INK;
 }
 
+// Small card labels need 4.5:1 even on custom mid-tone backgrounds.
+export function cardInkFor(hex) {
+  const luminance = relativeLuminance(hexToRgb(hex) ?? [0, 0, 0]);
+  return 1.05 / (luminance + 0.05) >= 4.5 ? LIGHT_INK : '#000000';
+}
+
 export function secureRandomIndex(max) {
   // Callers pass a list length; flooring keeps the result a real index even if
   // one ever passes a fraction.

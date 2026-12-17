@@ -22,9 +22,9 @@ src/
   index.css                Tailwind, tokens, fondos del stream
   components/
     Header.jsx             marca, logo, tema, sonido, accesos a modales
-    Reel.jsx               tira animada, IdleStrip, barra del medio
+    Reel.jsx               tira animada, control Casino y vista clásica de stream
     SpinControls.jsx       botón principal y acciones secundarias
-    WinnersPanel.jsx       historial, contadores, copiar y borrar
+    WinnersPanel.jsx       tarjetas por ronda, copiar y borrar
     SetupModal.jsx         configuración completa (identidad, participantes, paleta, ambiente)
     StreamModal.jsx        enlace, fondo y bloque de OBS
     Background.jsx         orbes y grilla de fondo
@@ -69,7 +69,7 @@ App (settings)
 | Lectura | Control y stream (`loadStoredSettings`); el stream no escribe nada |
 | Saneado | Siempre al leer: rangos, booleanos, colores, logo, lista, historial |
 | Historial | Persistido, tope de 500 entradas, las más recientes primero |
-| Render del historial | Ventana de 80 filas; `Copiar` exporta las 500 |
+| Render del historial | Hasta 80 tarjetas horizontales; `Copiar` exporta las 500 |
 
 El historial usa una clave propia y no va dentro de `settings` por dos motivos:
 guardar la configuración reescribe el objeto entero (borraría el historial), y cada

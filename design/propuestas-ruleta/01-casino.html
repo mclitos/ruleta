@@ -63,16 +63,16 @@ li{padding:16px 0;border-top:1px solid var(--line);font-weight:700}li:first-chil
 label,.tag{font-size:11px;letter-spacing:.18em;font-weight:800;text-transform:uppercase;color:var(--ink-soft)}
 #spin{display:block;margin:28px auto 14px;background:var(--accent);color:var(--accent-ink);width:100%;font-size:21px;border-radius:16px;min-height:66px;font-weight:850}
 #spin:disabled{cursor:wait}#spin:active{transform:scale(.99)}
-.reel{--step:clamp(74px,8vw,106px);height:calc(3 * var(--step));overflow:hidden;position:relative;border-radius:24px;background:var(--reel-bg);box-shadow:inset 0 30px 40px -26px var(--reel-shade),inset 0 -30px 40px -26px var(--reel-shade)}
+.reel{--step:clamp(62px,6vw,88px);height:calc(5 * var(--step));overflow:hidden;position:relative;border-radius:24px;background:var(--reel-bg);box-shadow:inset 0 30px 40px -26px var(--reel-shade),inset 0 -30px 40px -26px var(--reel-shade)}
 #strip div{height:var(--step);display:grid;place-items:center;font-size:clamp(20px,3.2vw,44px);font-weight:850;letter-spacing:-.04em;padding:0 20px}
-.reel:after{content:'';position:absolute;inset:33.333% 0;background:var(--glow-c);border-block:2px solid var(--accent);pointer-events:none}
+.reel:after{content:'';position:absolute;inset:40% 0;background:var(--glow-c);border-block:2px solid var(--accent);pointer-events:none}
 .premium #strip div{color:var(--ink-soft)}.premium #strip .center{color:var(--ink);background:var(--surface)}
 .casino main{display:block;max-width:900px;padding-top:3vh}.casino section{background:none;border:none;padding:16px 0}
 .casino .meta{justify-content:center;gap:24px}.casino h1{margin:10px 0 22px}.casino #spin{max-width:460px;box-shadow:0 6px 0 #f5b800,0 12px 52px var(--glow-c)}
 .casino #strip div{border:5px solid var(--reel-bg);border-radius:24px;transform:perspective(700px) rotateX(16deg) scale(.92);background:var(--surface-2);color:var(--ink-soft)}
 .casino #strip .center{background:linear-gradient(105deg,#8e1f3f,#e11d2e,#8e1f3f);color:var(--ink);transform:none;border:2px solid var(--accent);font-size:clamp(23px,4vw,54px)}
 .casino .reel:after{content:'▶';text-align:left;padding:0 12px;display:flex;align-items:center;justify-content:space-between;background:none;border:0;color:var(--accent);font-size:20px}
-.casino aside{padding:18px 24px;display:flex;align-items:center;gap:24px}.casino h2{margin:0;font-size:16px}.casino ol{display:flex;gap:28px;overflow:auto;flex:1}.casino li{display:grid;border:none;padding:6px 12px;white-space:nowrap;font-size:16px;margin:0;gap:3px}
+.casino aside{padding:18px 24px;display:flex;align-items:center;gap:24px;border-color:transparent;background:linear-gradient(var(--surface),var(--surface)) padding-box,linear-gradient(90deg,#8e1f3f,#e11d2e,#f97316,#f5b800,#17a34a,#2563eb,#7c3aed) border-box}.casino h2{margin:0;font-size:16px}.casino ol{display:flex;gap:28px;overflow:auto;flex:1}.casino li{display:grid;border:none;padding:10px 16px;white-space:nowrap;font-size:16px;margin:0;gap:3px;border-radius:16px;background:var(--card,var(--surface-2));color:var(--card-ink,var(--ink))}.casino li span{color:inherit}
 .circular main{grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);align-items:center;padding:3vh 0}.circular section{border:none;background:none;padding:8px}.circular #spin{max-width:360px}.circular .meta{justify-content:center;gap:24px}
 .wheel{position:relative;width:min(100%,50vh,510px);margin:auto;container-type:inline-size}
 #disk{aspect-ratio:1;border-radius:50%;border:8px solid var(--accent);box-shadow:0 0 0 6px var(--surface-2),0 0 72px var(--glow-a);position:relative}
@@ -95,6 +95,12 @@ dialog{width:min(90vw,420px)}dialog::backdrop{background:var(--veil)}dialog p{li
 <dialog aria-labelledby="heading"><h2 id="heading">Participantes de ejemplo</h2><p id="list"></p><form method="dialog"><button>Cerrar</button></form></dialog>
 <script>
 const names=['Camila Torres','Santiago Vega','Lucía Herrera','Mateo Fernández','Valentina Ríos','Mía Delgado','Joaquín Medina','Sofía Navarro'];
+const palette=['#8e1f3f','#e11d2e','#f97316','#f5b800','#17a34a','#2563eb','#7c3aed'];
+function inkFor(hex){
+  const rgb=hex.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(v=>v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4);
+  const luminance=0.2126*rgb[0]+0.7152*rgb[1]+0.0722*rgb[2];
+  return (luminance+0.05)/0.06 >= 1.027/(luminance+0.05)?'#191532':'#fffdf8';
+}
 const $=id=>document.getElementById(id), dialog=document.querySelector('dialog');
 $('list').textContent=names.join(' · ');
 $('people').onclick=()=>dialog.showModal();
@@ -108,15 +114,16 @@ if(disk){
 function draw(steps=0){
   if(!strip)return;
   strip.replaceChildren();
-  for(let j=-1;j<=steps+1;j++){
+  for(let j=-2;j<=steps+2;j++){
     const row=document.createElement('div');row.textContent=names[(current+j+8)%8];
     if(j===steps)row.className='center';strip.append(row);
   }
 }
 function historyList(){
   $('history').replaceChildren(...winners.map((index,i)=>{
-    const item=document.createElement('li'),label=document.createElement('span');
+    const item=document.createElement('li'),label=document.createElement('span'),card=palette[index%palette.length];
     label.textContent=(i?'':'Último ganador · ')+'Ronda '+(winners.length-i);
+    item.style.setProperty('--card',card);item.style.setProperty('--card-ink',inkFor(card));
     item.append(label,names[index]);return item;
   }));
 }
@@ -134,7 +141,7 @@ spin.onclick=async()=>{
   $('round').textContent='Ronda '+(winners.length+1);
   draw(steps);
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    const frames=disk?['rotate('+(-current*45)+'deg)','rotate('+(-current*45-steps*45)+'deg)']:['translateY(0)','translateY('+(-100*steps/(steps+3))+'%)'];
+    const frames=disk?['rotate('+(-current*45)+'deg)','rotate('+(-current*45-steps*45)+'deg)']:['translateY(0)','translateY('+(-100*steps/(steps+5))+'%)'];
     await (disk||strip).animate(frames.map(transform=>({transform})),{duration:3000+Math.random()*2000,easing:'cubic-bezier(.09,.72,.05,1)'}).finished;
   }
   current=target;if(disk)disk.style.transform='rotate('+(-45*target)+'deg)';draw();

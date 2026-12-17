@@ -5,6 +5,8 @@ import { IconButton } from './ui';
 
 export function Header({
   settings,
+  roundNumber,
+  remaining,
   spinning,
   onOpenSetup,
   onOpenStream,
@@ -15,7 +17,7 @@ export function Header({
 
   return (
     <header className="sticky top-0 z-30 border-b border-line/60 bg-bg/75 backdrop-blur-xl">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-[1fr_auto] items-center gap-3 px-4 py-3 sm:px-6 lg:grid-cols-[1fr_auto_1fr]">
         <Logo
           title={settings.title}
           slogan={settings.slogan}
@@ -24,7 +26,14 @@ export function Header({
           size={42}
         />
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="col-span-full row-start-2 flex flex-wrap justify-center gap-x-6 text-sm font-semibold text-ink-soft tabular-nums lg:col-auto lg:row-auto">
+          <span>Ronda {roundNumber}</span>
+          <span>
+            {remaining} en juego · {settings.autoRemove ? 'Sin repetición' : 'Con repetición'}
+          </span>
+        </div>
+
+        <div className="flex items-center justify-self-end gap-2">
           <IconButton
             label={settings.sounds ? 'Silenciar sonidos' : 'Activar sonidos'}
             onClick={onToggleSounds}

@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "comments": [
+    {
+      "id": "qdcp2sqe",
+      "file": "01-casino.html",
+      "selector": "#strip",
+      "excerpt": "Camila Torres Santiago Vega Lucía Herrera",
+      "comment": "haz que sean 5 nombres",
+      "createdAt": "2026-12-16T22:25:29.093Z",
+      "status": "resolved",
+      "sentAt": "2026-12-16T22:25:29.313Z",
+      "resolvedAt": "2026-12-16T22:29:05.974Z",
+      "resolution": "El carrusel ahora muestra 5 filas visibles y centra al ganador."
+    },
+    {
+      "id": "rzq81qs4",
+      "file": "01-casino.html",
+      "selector": "body > main > aside",
+      "excerpt": "Ganadores Último ganador · Ronda 2 Valentina Ríos Ronda 1 Mateo Fernández",
+      "comment": "que los ganadores el recuadro salga de colores usando la paleta que tenemos",
+      "createdAt": "2026-12-16T22:29:57.049Z",
+      "status": "resolved",
+      "sentAt": "2026-12-16T22:29:57.291Z",
+      "resolvedAt": "2026-12-16T22:30:47.000Z",
+      "resolution": "Cada tarjeta de ganador usa un color de la paleta con tinta de alto contraste y el panel lleva borde degradado de la paleta."
+    }
+  ]
+}

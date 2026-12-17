@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Check, Clock, Copy, Trash, Trophy } from './icons';
-import { copyText, formatTime } from '../lib/utils';
+import { Check, Copy, Trash, Trophy } from './icons';
+import { cardInkFor, copyText, formatTime } from '../lib/utils';
 
 function winnersToText(winners) {
   const lines = winners
@@ -18,11 +18,16 @@ function winnersToText(winners) {
  */
 const VISIBLE_LIMIT = 80;
 
-export function WinnersPanel({ winners, remaining, onClear }) {
+export function WinnersPanel({ winners, palette, onClear }) {
   const [copyState, setCopyState] = useState('idle');
+  const listRef = useRef(null);
   const timerRef = useRef(null);
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
+
+  useEffect(() => {
+    listRef.current?.scrollTo({ left: 0 });
+  }, [winners[0]?.id]);
 
   const handleCopy = async () => {
     if (winners.length === 0) return;
@@ -38,8 +43,14 @@ export function WinnersPanel({ winners, remaining, onClear }) {
   const hidden = winners.length - visible.length;
 
   return (
-    <div className="card flex h-full flex-col overflow-hidden">
-      <header className="flex items-center justify-between gap-3 border-b border-line/70 px-5 py-4">
+    <div
+      className="flex flex-col gap-4 rounded-3xl border border-transparent p-4 md:flex-row md:items-center md:gap-6 md:px-6"
+      style={{
+        background: `linear-gradient(var(--surface), var(--surface)) padding-box,
+          linear-gradient(90deg, ${palette.length === 1 ? `${palette[0]}, ${palette[0]}` : palette.join(', ')}) border-box`,
+      }}
+    >
+      <header className="flex flex-wrap items-center justify-between gap-2 md:shrink-0 md:flex-col md:items-start">
         <div className="flex items-center gap-2.5">
           <span className="grid size-9 place-items-center rounded-xl bg-accent/12 text-accent">
             <Trophy size={18} />
@@ -86,75 +97,49 @@ export function WinnersPanel({ winners, remaining, onClear }) {
         </p>
       </header>
 
-      <div className="grid grid-cols-2 gap-2 border-b border-line/70 px-5 py-3">
-        <div className="rounded-xl bg-surface-2/60 px-3 py-2">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">
-            En juego
-          </p>
-          <p className="font-display text-xl leading-tight text-ink">{remaining}</p>
-        </div>
-        <div className="rounded-xl bg-surface-2/60 px-3 py-2">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-ink-soft">
-            Sorteados
-          </p>
-          <p className="font-display text-xl leading-tight text-ink">{winners.length}</p>
-        </div>
-      </div>
-
-      <div className="min-h-0 flex-1 overflow-y-auto px-3 py-3 no-scrollbar">
-        {winners.length === 0 ? (
-          <div className="grid h-full min-h-40 place-items-center px-6 text-center">
-            <div>
-              <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-line bg-surface-2/60 text-ink-soft">
-                <Clock size={20} />
-              </span>
-              <p className="mt-3 text-sm font-bold text-ink">El historial está vacío</p>
-              <p className="mt-1 text-xs font-medium leading-snug text-ink-soft">
-                Cada ganador aparece acá con la hora exacta del sorteo.
-              </p>
-            </div>
-          </div>
-        ) : (
-          <>
-            <ol className="space-y-1.5">
-              <AnimatePresence initial={false}>
-                {visible.map((winner, index) => (
+      {isEmpty ? (
+        <p className="text-sm text-ink-soft">
+          El historial está vacío. Cada ganador aparece acá con la hora del sorteo.
+        </p>
+      ) : (
+        <div className="min-w-0 flex-1">
+          <ol
+            ref={listRef}
+            aria-label="Ganadores por ronda"
+            tabIndex={0}
+            className="flex gap-4 overflow-x-auto py-1"
+          >
+            <AnimatePresence initial={false}>
+              {visible.map((winner, index) => {
+                const number = winners.length - index;
+                const color = palette[(number - 1) % palette.length];
+                return (
                   <motion.li
                     key={winner.id}
                     layout
-                    initial={{ opacity: 0, y: -8, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, height: 0, marginBottom: 0 }}
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
                     transition={{ type: 'spring', stiffness: 420, damping: 34 }}
-                    className="flex items-center gap-3 overflow-hidden rounded-xl border border-line/60 bg-surface-2/40 px-3 py-2.5"
+                    className="grid max-w-full shrink-0 gap-1 rounded-2xl px-4 py-2.5"
+                    style={{ backgroundColor: color, color: cardInkFor(color) }}
                   >
-                    <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-accent/15 text-[0.65rem] font-extrabold text-accent">
-                      {winners.length - index}
+                    <span className="text-xs font-semibold tabular-nums">
+                      {index === 0 && 'Último ganador · '}Ronda {number} · {formatTime(winner.at)}
                     </span>
-                    <span className="min-w-0 flex-1 truncate text-sm font-bold text-ink">
-                      {winner.name}
-                    </span>
-                    <span className="shrink-0 text-[11px] font-semibold tabular-nums text-ink-soft">
-                      {formatTime(winner.at)}
-                    </span>
+                    <span className="truncate font-bold" title={winner.name}>{winner.name}</span>
                   </motion.li>
-                ))}
-              </AnimatePresence>
-            </ol>
-            {hidden > 0 && (
-              <p className="px-2 pt-2 text-center text-[11px] font-medium text-ink-soft">
-                Mostrando los últimos {VISIBLE_LIMIT} de {winners.length}. Copiar incluye todo.
-              </p>
-            )}
-          </>
-        )}
-      </div>
-
-      <footer className="border-t border-line/70 px-5 py-3">
-        <p className="text-[11px] font-medium leading-snug text-ink-soft">
-          El historial queda guardado en este navegador. Limpiar lo borra para siempre.
-        </p>
-      </footer>
+                );
+              })}
+            </AnimatePresence>
+          </ol>
+          {hidden > 0 && (
+            <p className="pt-2 text-xs text-ink-soft">
+              Mostrando los últimos {VISIBLE_LIMIT} de {winners.length}. Copiar incluye todo.
+            </p>
+          )}
+          <p className="mt-1 text-xs text-ink-soft">Limpiar borra el historial para siempre.</p>
+        </div>
+      )}
     </div>
   );
 }

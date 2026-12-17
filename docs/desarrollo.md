@@ -46,7 +46,8 @@ Cubre lo que `node:test` no puede: giro completo con revelado, registro único e
 historial, `autoRemove`, persistencia al recargar, duración sorteada dentro del
 rango (leída del `BroadcastChannel`), barra espaciadora, lista vacía, sincronía con
 la ventana de stream, que el stream no escriba `localStorage`, `prefers-reduced-motion`
-y el anuncio `aria-live` del ganador.
+y el anuncio `aria-live` del ganador. `e2e/casino-ui.spec.js` verifica las cinco filas,
+el ganador centrado, la posición del historial y el contraste de las tarjetas.
 
 Los tests trabajan sobre la **pestaña activa**. El navegador frena una pestaña de
 fondo, y ahí un click o un `fill` puede perderse sin error: `spin()` y los helpers

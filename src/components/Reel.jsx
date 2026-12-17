@@ -89,7 +89,16 @@ function ReelBar({
   );
 }
 
+function CasinoRow({ name, center }) {
+  return (
+    <div data-reel-row className={cn('casino-row', center && 'casino-center')}>
+      <span className="truncate">{name}</span>
+    </div>
+  );
+}
+
 function AnimatedStrip({
+  casino,
   round,
   duration,
   palette,
@@ -124,6 +133,21 @@ function AnimatedStrip({
     return () => controls.stop();
   }, [duration, round.targetRow, step, y]);
 
+  if (casino) {
+    // Keep the animation in pixel units for velocity blur. CSS maps its
+    // progress to responsive rows without restarting a spin on resize.
+    return (
+      <motion.div
+        className="casino-strip"
+        style={{ '--offset': y, '--step': step, filter }}
+      >
+        {round.rows.map((row) => (
+          <CasinoRow key={row.key} name={row.name} center={revealed && row.key === round.targetRow} />
+        ))}
+      </motion.div>
+    );
+  }
+
   return (
     <motion.div
       className="absolute left-2.5 right-2.5 sm:left-3 sm:right-3"
@@ -146,7 +170,7 @@ function AnimatedStrip({
   );
 }
 
-function IdleStrip({ participants, palette, rows, step, stripTop, barHeight, barGap, compact }) {
+function IdleStrip({ casino, participants, palette, rows, step, stripTop, barHeight, barGap, compact }) {
   if (participants.length === 0) {
     return (
       <div className="absolute inset-0 grid place-items-center px-6 text-center">
@@ -161,6 +185,12 @@ function IdleStrip({ participants, palette, rows, step, stripTop, barHeight, bar
   }
 
   const offset = Math.floor((rows - 1) / 2);
+
+  if (casino) {
+    return Array.from({ length: rows }, (_, slot) => (
+      <CasinoRow key={slot} name={participants[slot % participants.length]} center={slot === offset} />
+    ));
+  }
 
   return (
     <div
@@ -186,6 +216,7 @@ function IdleStrip({ participants, palette, rows, step, stripTop, barHeight, bar
 }
 
 export function Reel({
+  casino = false,
   round,
   participants,
   palette,
@@ -202,13 +233,15 @@ export function Reel({
   return (
     <div className="relative">
       <div
-        className="reel-window relative overflow-hidden rounded-[1.5rem] border border-line"
-        style={{ height: geometry.viewport }}
+        data-reel-window
+        className={cn('reel-window relative overflow-hidden rounded-3xl', casino ? 'casino-window' : 'border border-line')}
+        style={casino ? { '--rows': rows } : { height: geometry.viewport }}
         aria-hidden="true"
       >
         <div className="absolute inset-0">
           {round ? (
             <AnimatedStrip
+              casino={casino}
               key={round.id}
               round={round}
               duration={duration}
@@ -223,6 +256,7 @@ export function Reel({
             />
           ) : (
             <IdleStrip
+              casino={casino}
               participants={participants}
               palette={palette}
               rows={geometry.rows}
@@ -243,13 +277,19 @@ export function Reel({
           }}
         />
 
-        <div
-          className="pointer-events-none absolute inset-x-1.5 z-30 rounded-2xl border border-accent/55 sm:inset-x-2"
-          style={{ top: geometry.stripTop - 4, height: geometry.barHeight + 8 }}
-        >
-          <span className="absolute -left-1 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-accent" />
-          <span className="absolute -right-1 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-accent" />
-        </div>
+        {casino ? (
+          (round || participants.length > 0) && (
+            <span className="absolute top-1/2 left-2 z-30 -translate-y-1/2 text-accent sm:left-3 sm:text-xl">▶</span>
+          )
+        ) : (
+          <div
+            className="pointer-events-none absolute inset-x-1.5 z-30 rounded-2xl border border-accent/55 sm:inset-x-2"
+            style={{ top: geometry.stripTop - 4, height: geometry.barHeight + 8 }}
+          >
+            <span className="absolute -left-1 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-accent" />
+            <span className="absolute -right-1 top-1/2 size-1.5 -translate-y-1/2 rounded-full bg-accent" />
+          </div>
+        )}
       </div>
 
       <div className="pointer-events-none absolute inset-x-6 -bottom-3 h-10 rounded-full bg-[radial-gradient(ellipse_at_center,var(--glow-c),transparent_70%)] blur-md" />

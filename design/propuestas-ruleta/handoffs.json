@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "chosen": "01-casino.html",
+  "handoffs": {
+    "01-casino.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-12-16T22:48:50.730Z",
+      "startedAt": "2026-12-16T22:48:57.105Z",
+      "implementedAt": "2026-12-17T01:59:38.326Z",
+      "note": "Control Casino con cinco filas y tarjetas de la paleta por ronda. Comprobado en Docker a 360 y 1440 px, con temas claro y oscuro. El stream conserva el rodillo clásico.",
+      "previewUrl": "http://localhost:8125/"
+    }
+  }
+}

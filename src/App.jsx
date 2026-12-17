@@ -208,7 +208,6 @@ export default function App() {
   const isSpinning = phase === 'spinning';
   const hasWinner = phase === 'revealed' && Boolean(lastWinner);
 
-  const eyebrow = isSpinning ? 'Sorteando' : hasWinner ? 'Ganador' : 'Sorteo en vivo';
   const headline = isSpinning
     ? 'Que gire la suerte'
     : hasWinner
@@ -225,6 +224,8 @@ export default function App() {
       <div className="relative z-10 flex min-h-dvh flex-col">
         <Header
           settings={settings}
+          roundNumber={winners.length + (hasWinner ? 0 : 1)}
+          remaining={remaining}
           spinning={isSpinning}
           onOpenSetup={() => setSetupOpen(true)}
           onOpenStream={() => setStreamOpen(true)}
@@ -234,53 +235,39 @@ export default function App() {
 
         <main
           id="sorteo"
-          className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-5 px-4 py-6 sm:px-6 sm:py-8"
+          className="mx-auto flex w-full max-w-[948px] flex-1 flex-col gap-5 px-4 py-6 sm:px-6"
         >
-          <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-            <section className="card p-4 sm:p-6">
-              <div className="mb-4 flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="text-[10px] font-extrabold uppercase tracking-[0.22em] text-accent">
-                    {eyebrow}
-                  </p>
-                  <h1 className="mt-0.5 text-balance font-display text-xl leading-tight tracking-tight text-ink sm:text-2xl">
-                    {headline}
-                  </h1>
-                </div>
-                <span className="hidden shrink-0 rounded-full border border-line bg-surface-2/70 px-2.5 py-1 text-[11px] font-extrabold tabular-nums text-ink-soft sm:inline">
-                  Ronda {winners.length + (hasWinner ? 0 : 1)}
-                </span>
-              </div>
+          <section className="text-center">
+            <h1 className={`mt-2 mb-5 font-display text-[clamp(1.75rem,3vw,2.875rem)] leading-tight tracking-tight [overflow-wrap:anywhere] ${hasWinner ? 'text-[#8e1f3f] dark:text-accent' : 'text-ink'}`}>
+              {headline}
+            </h1>
 
-              <Reel
-                round={round}
-                participants={settings.participants}
-                palette={settings.palette}
-                duration={durationSeconds}
-                revealed={hasWinner}
-                onComplete={handleComplete}
-              />
+            <Reel
+              casino
+              rows={5}
+              round={round}
+              participants={settings.participants}
+              palette={settings.palette}
+              duration={durationSeconds}
+              revealed={hasWinner}
+              onComplete={handleComplete}
+            />
 
-              <div className="mt-5">
-                <SpinControls
-                  phase={phase}
-                  remaining={remaining}
-                  onSpin={handleSpin}
-                  onOpenSetup={() => setSetupOpen(true)}
-                />
-              </div>
-            </section>
+            <SpinControls
+              phase={phase}
+              remaining={remaining}
+              onSpin={handleSpin}
+              onOpenSetup={() => setSetupOpen(true)}
+            />
+          </section>
 
-            <aside className="lg:sticky lg:top-[4.9rem]">
-              <div className="max-h-[68dvh] lg:max-h-[calc(100dvh-6.5rem)]">
-                <WinnersPanel
-                  winners={winners}
-                  remaining={remaining}
-                  onClear={raffle.clearHistory}
-                />
-              </div>
-            </aside>
-          </div>
+          <aside data-winners-panel>
+            <WinnersPanel
+              winners={winners}
+              palette={settings.palette}
+              onClear={raffle.clearHistory}
+            />
+          </aside>
 
           <p className="text-center text-[11px] font-medium text-ink-soft">
             Tus ajustes y el historial de ganadores quedan guardados en este navegador.

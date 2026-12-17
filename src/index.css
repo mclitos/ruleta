@@ -134,6 +134,32 @@
     @apply border-accent ring-2 ring-accent/25;
   }
 
+  .casino-window {
+    --row-height: clamp(62px, 6vw, 88px);
+    height: calc(var(--rows) * var(--row-height));
+  }
+
+  .casino-strip {
+    transform: translateY(calc((var(--offset) / var(--step) + (var(--rows) - 1) / 2) * var(--row-height)));
+  }
+
+  .casino-row {
+    @apply grid items-center rounded-3xl bg-surface-2 px-7 font-display tracking-tight text-ink-soft sm:px-12;
+    grid-template-columns: minmax(0, 1fr);
+    height: var(--row-height);
+    border: 5px solid var(--reel-bg);
+    font-size: clamp(20px, 3.2vw, 44px);
+    transform: perspective(700px) rotateX(16deg) scale(0.92);
+  }
+
+  .casino-center {
+    transform: none;
+    background: linear-gradient(105deg, #8e1f3f, #e11d2e, #8e1f3f);
+    color: #fffdf8;
+    border: 2px solid var(--accent);
+    font-size: clamp(23px, 4vw, 54px);
+  }
+
   .reel-window {
     background: var(--reel-bg);
     box-shadow:

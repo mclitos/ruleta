@@ -20,12 +20,12 @@ stream** sin controles pensada para OBS o un segundo monitor.
 
 | Área | Qué resuelve |
 | --- | --- |
-| Reel | Tira que se desplaza con desaceleración real, desenfoque según la velocidad y filo dorado en la fila ganadora |
+| Reel | Cinco nombres visibles. Durante el giro ninguna fila se destaca; al frenar, el ganador aparece en rojo con borde dorado. El modo stream conserva sus barras de colores |
 | Sorteo | Ganador elegido con `crypto.getRandomValues` y rechazo de muestras; nada de `Math.random` en la selección |
 | Duración | Rango configurable (1–15 s, pasos de 0,5 s); cada giro sortea un tiempo adentro |
 | Ambientación | Tema claro/oscuro, paleta con presets (hasta 12 colores), sonidos sintetizados, confeti |
 | Identidad | Título, frase y logo propio (URL o archivo local, con opción de ocultarlo) |
-| Historial | Ganadores con hora, guardados en el navegador (hasta 500), copiables |
+| Historial | Tarjetas debajo del rodillo, con hora y color por ronda según la paleta activa. Deslizá para ver las últimas 80 o copiá todo el historial (hasta 500) |
 | Modo stream | Segunda ventana sincronizada, fondo normal, transparente o croma verde |
 | Accesibilidad | Teclado, `aria-live` con el ganador y `prefers-reduced-motion` respetado |
 
