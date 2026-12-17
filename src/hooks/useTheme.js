@@ -12,6 +12,6 @@ export function useTheme(theme) {
     root.classList.toggle('dark', theme === 'dark');
     root.style.colorScheme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', THEME_COLORS[theme] ?? THEME_COLORS.dark);
+    if (meta) meta.setAttribute('content', THEME_COLORS[theme] ?? THEME_COLORS.light);
   }, [theme]);
 }

@@ -5,7 +5,7 @@ y queda guardado en este navegador.
 
 ## Camino rápido
 
-1. **Configurar** (botón del header) → pestaña de identidad y participantes.
+1. La primera vez, la lista está vacía. Tocá **Agregar participantes** para abrir la configuración.
 2. Pegá un nombre por línea en **Participantes**. El contador de al lado te dice
    cuántos entraron.
 3. Ajustá lo que quieras y tocá **Guardar**: se aplica al instante.
@@ -32,7 +32,7 @@ Hay un *skip link* («Saltar al sorteo») para saltar el header con teclado.
 | Título | 80 caracteres | Si lo dejás vacío vuelve al default «RULETA DE RIFAS» |
 | Frase | 140 caracteres | Se muestra debajo del título |
 | Logo | — | Ver [Logo](#logo) |
-| Ocultar logo | — | Deja sólo título y frase, también en el stream |
+| Ocultar logo | Activado por defecto | Deja sólo título y frase, también en el stream |
 
 ### Logo
 
@@ -44,7 +44,7 @@ Acepta dos caminos y el archivo tiene prioridad sobre la URL:
   conserva vectorial.
 
 Se guarda como `data:` URL en `localStorage`, con un tope de 600.000 caracteres.
-Si no hay logo configurado, se usa el logo de la ruleta dibujado en la app.
+Si desactivás **Ocultar logo** y no hay logo configurado, se usa el logo de la ruleta dibujado en la app.
 
 ### Participantes
 
@@ -78,12 +78,12 @@ cambian.
 
 | Ajuste | Rango | Efecto |
 | --- | --- | --- |
-| Tema | Claro / Oscuro | Cambia también el `theme-color` del navegador |
+| Tema | Claro (por defecto) / Oscuro | Cambia también el `theme-color` del navegador |
 | Sonidos | Sí / No | Ticks que aceleran, whoosh inicial y fanfarria al revelar (Web Audio, sin archivos) |
 | Volumen | 0–100 % | Sólo aplica con sonidos activos |
 | Confeti | Sí / No | Explosión al revelar; se apaga solo con `prefers-reduced-motion` |
 | Quitar ganador de la lista | Sí / No | Borra al ganador de los participantes para el próximo giro |
-| Duración del giro | 1–15 s, paso 0,5 s | Mínimo y máximo; cada giro sortea un tiempo adentro |
+| Duración del giro | 1–15 s, paso 0,5 s | De 3 a 8 s por defecto; cada giro sortea un tiempo dentro del rango |
 
 Sobre la **duración**: si subís el mínimo por encima del máximo, el máximo lo
 acompaña, y si bajás el máximo por debajo del mínimo, baja el mínimo. Nunca queda
@@ -101,8 +101,7 @@ Permite respaldar y migrar la configuración completa de la ruleta sin depender
   estructura y carga los ajustes en el formulario. Al hacer clic en **Guardar**,
   se aplican y persisten en el navegador.
 
-**Restablecer todo** devuelve la configuración a los defaults, incluida la lista de
-16 nombres de ejemplo.
+**Restablecer todo** deja la lista vacía en el formulario. Para probar la ruleta con los 16 nombres de ejemplo, tocá **Lista demo** y después **Guardar**.
 
 ## Historial
 

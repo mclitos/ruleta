@@ -207,7 +207,7 @@ function SetupDialog({ settings, onClose, onSave }) {
   const resetAll = () => {
     setDraft({
       ...DEFAULT_SETTINGS,
-      participantsText: DEFAULT_PARTICIPANTS.join('\n'),
+      participantsText: DEFAULT_SETTINGS.participants.join('\n'),
     });
   };
 
@@ -411,7 +411,7 @@ function SetupDialog({ settings, onClose, onSave }) {
                 className="field min-h-44 resize-y leading-relaxed"
                 value={draft.participantsText}
                 onChange={(event) => update({ participantsText: event.target.value })}
-                placeholder={'Valentina Ríos\nMateo Fernández\nCamila Torres'}
+                placeholder="Agregá un participante por línea"
                 spellCheck={false}
               />
               <div className="flex flex-wrap items-center gap-1.5">

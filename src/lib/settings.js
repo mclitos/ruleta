@@ -75,7 +75,7 @@ export const DEFAULT_PARTICIPANTS = [
 
 /** Default spin window, in seconds, and the widest range the sliders allow. */
 export const DEFAULT_SPIN_MIN = 3;
-export const DEFAULT_SPIN_MAX = 5;
+export const DEFAULT_SPIN_MAX = 8;
 export const SPIN_FLOOR = 1;
 export const SPIN_CEILING = 15;
 export const SPIN_STEP = 0.5;
@@ -93,7 +93,7 @@ export function randomSpinDuration(min = DEFAULT_SPIN_MIN, max = DEFAULT_SPIN_MA
 
 export const DEFAULT_SETTINGS = {
   version: 1,
-  theme: 'dark',
+  theme: 'light',
   sounds: true,
   volume: 0.7,
   confetti: true,
@@ -102,11 +102,11 @@ export const DEFAULT_SETTINGS = {
   spinMax: DEFAULT_SPIN_MAX,
   logoUrl: '',
   logoData: '',
-  logoHidden: false,
+  logoHidden: true,
   title: 'RULETA DE RIFAS',
   slogan: 'Un giro. Un ganador.',
   palette: DEFAULT_PALETTE,
-  participants: DEFAULT_PARTICIPANTS,
+  participants: [],
 };
 
 /** Reads the saved settings without ever writing them back (read-only views). */
@@ -207,7 +207,7 @@ export function sanitizeSettings(input) {
 
   return {
     version: 1,
-    theme: source.theme === 'light' ? 'light' : 'dark',
+    theme: source.theme === 'dark' ? 'dark' : DEFAULT_SETTINGS.theme,
     sounds: sanitizeBoolean(source.sounds, DEFAULT_SETTINGS.sounds),
     volume: sanitizeNumber(source.volume, DEFAULT_SETTINGS.volume, 0, 1),
     confetti: sanitizeBoolean(source.confetti, DEFAULT_SETTINGS.confetti),

@@ -85,7 +85,7 @@ control está minimizado y su animación no corre, el stream termina la ronda y 
 
 | Pieza | Valor |
 | --- | --- |
-| Default | 3–5 s |
+| Default | 3–8 s |
 | Límites de la UI | 1–15 s, paso 0,5 s |
 | `randomSpinDuration(min, max)` | `min + Math.random() * (max - min)`, con los extremos ordenados antes |
 | Saneado al leer | `snapSpin` a múltiplos de 0,5 y `max = max(min, max)` |

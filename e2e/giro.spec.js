@@ -11,6 +11,17 @@ import {
 } from './support/app';
 
 test.describe('giro completo', () => {
+  test('la primera visita empieza sin nombres y la demo es opcional', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByRole('button', { name: 'Girar ruleta' })).toBeDisabled();
+    await page.getByRole('button', { name: 'Agregar participantes' }).click();
+    const dialog = page.getByRole('dialog');
+    const names = dialog.locator('textarea');
+    await expect(names).toHaveValue('');
+    await dialog.getByRole('button', { name: 'Lista demo' }).click();
+    await expect(names).not.toHaveValue('');
+  });
+
   test('revela un ganador y lo registra una sola vez', async ({ page }) => {
     await openApp(page);
     await spin(page);

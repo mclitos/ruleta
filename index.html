@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="es" class="dark">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#070714" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f4f1ea" />
     <meta
       name="description"
       content="Ruleta de rifas con sorteo animado, sonido, confeti y personalizacion completa."
@@ -17,19 +17,20 @@
     <script>
       // Apply the persisted theme before first paint to avoid a flash.
       (function () {
-        var theme = 'dark';
+        var theme = 'light';
         try {
           var raw = window.localStorage.getItem('ruleta-rifas:settings:v1');
           if (raw) {
             var parsed = JSON.parse(raw);
-            if (parsed && parsed.theme === 'light') theme = 'light';
+            if (parsed && parsed.theme === 'dark') theme = 'dark';
           }
         } catch (error) {
-          /* storage unavailable: keep the dark default */
+          /* storage unavailable: keep the light default */
         }
         var root = document.documentElement;
         root.classList.toggle('dark', theme === 'dark');
         root.style.colorScheme = theme;
+        if (theme === 'dark') document.querySelector('meta[name="theme-color"]').content = '#070714';
       })();
     </script>
   </head>

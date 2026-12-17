@@ -44,13 +44,33 @@ function stubStorage(initial = {}) {
 }
 
 describe('sanitizeSettings defaults', () => {
+  test('starts with an eight-second maximum', () => {
+    assert.equal(loadStoredSettings().spinMax, 8);
+  });
+
+  test('hides the logo by default', () => {
+    assert.equal(loadStoredSettings().logoHidden, true);
+  });
+
+  test('starts in light mode', () => {
+    assert.equal(loadStoredSettings().theme, 'light');
+  });
+
+  test('keeps an explicit duration, visible logo and dark theme', () => {
+    const saved = { spinMax: 5, logoHidden: false, theme: 'dark' };
+    stubStorage({ [STORAGE_KEY]: JSON.stringify(saved) });
+    const { spinMax, logoHidden, theme } = loadStoredSettings();
+    assert.deepEqual({ spinMax, logoHidden, theme }, saved);
+  });
+
   test('fills every field for garbage input', () => {
     for (const input of [undefined, null, 42, 'text', []]) {
       const settings = sanitizeSettings(input);
       assert.equal(settings.version, 1);
-      assert.equal(settings.theme, 'dark');
+      assert.equal(settings.theme, 'light');
+      assert.equal(settings.logoHidden, true);
       assert.equal(settings.spinMin, 3);
-      assert.equal(settings.spinMax, 5);
+      assert.equal(settings.spinMax, 8);
       assert.equal(settings.volume, 0.7);
       assert.equal(settings.title, DEFAULT_SETTINGS.title);
       assert.deepEqual(settings.palette, DEFAULT_PALETTE);
@@ -95,10 +115,10 @@ describe('spin duration range', () => {
     }
   });
 
-  test('randomSpinDuration defaults to the 3-5 s window', () => {
+  test('randomSpinDuration defaults to the 3-8 s window', () => {
     for (let i = 0; i < 100; i += 1) {
       const duration = randomSpinDuration();
-      assert.ok(duration >= 3 && duration <= 5, `out of range: ${duration}`);
+      assert.ok(duration >= 3 && duration <= 8, `out of range: ${duration}`);
     }
   });
 });
@@ -118,7 +138,7 @@ describe('scalar fields', () => {
 
   test('accepts only light and dark themes', () => {
     assert.equal(sanitizeSettings({ theme: 'light' }).theme, 'light');
-    assert.equal(sanitizeSettings({ theme: 'neon' }).theme, 'dark');
+    assert.equal(sanitizeSettings({ theme: 'neon' }).theme, 'light');
   });
 
   test('trims and caps the title, falling back when empty', () => {
@@ -184,11 +204,8 @@ describe('participants', () => {
     );
   });
 
-  test('falls back to the sample list when participants is not an array', () => {
-    assert.equal(
-      sanitizeSettings({ participants: 'Ana\nBeto' }).participants.length,
-      DEFAULT_SETTINGS.participants.length,
-    );
+  test('does not add demo names when participants is not an array', () => {
+    assert.deepEqual(sanitizeSettings({ participants: 'Ana\nBeto' }).participants, []);
   });
 });
 
@@ -196,6 +213,7 @@ describe('loadStoredSettings', () => {
   test('returns the defaults when nothing is stored', () => {
     stubStorage();
     assert.deepEqual(loadStoredSettings(), DEFAULT_SETTINGS);
+    assert.deepEqual(loadStoredSettings().participants, []);
   });
 
   test('sanitizes what it reads from storage', () => {
