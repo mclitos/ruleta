@@ -16,9 +16,10 @@ pestaña de control por `BroadcastChannel`. Documentación para humanos en
 | `npm test` | Tests de lógica pura en `src/lib/*.test.js` (`node:test`, sin dependencias) |
 | `npm run test:e2e` | Playwright sobre la build: giro, stream, `autoRemove`, recarga |
 | `npm run test:all` | Unitarios y e2e juntos |
-| `docker compose up -d --build` | Deploy en `http://localhost:8125`, contenedor `ruleta-de-rifas` |
+| `docker compose up -d` | Levanta la imagen publicada en GHCR |
+| `docker compose -f compose.build.yaml up -d --build` | Build local en `http://localhost:8125`, contenedor `ruleta-de-rifas` |
 
-No hay lint ni CI. Hay dos capas de tests: `npm test` cubre lógica pura de
+No hay lint. La publicación en GHCR es manual desde GitHub Actions. Hay dos capas de tests: `npm test` cubre lógica pura de
 `src/lib` con `node:test` (sin dependencias) y `npm run test:e2e` cubre lo que
 necesita navegador con Playwright. No agregues otra cosa de testing (ni Vitest, ni
 Testing Library, ni Jest) sin que te lo pidan: entre las dos capas ya está
@@ -33,7 +34,7 @@ Después de tocar `src/`:
    Compila y sirve la build en el puerto 4173 por su cuenta; la primera vez
    necesita `npx playwright install chromium`.
 3. `npm run build` sin errores ni warnings nuevos.
-4. `docker compose up -d --build`, y `docker compose ps` en `healthy`.
+4. `docker compose -f compose.build.yaml up -d --build`, y `docker compose -f compose.build.yaml ps` en `healthy`.
 5. Un giro completo revela un ganador y lo registra **una sola vez**.
 6. La configuración y el historial sobreviven a recargar.
 

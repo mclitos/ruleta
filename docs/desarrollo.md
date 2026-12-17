@@ -23,7 +23,7 @@ npm run test:e2e  # Playwright sobre la build, en el puerto 4173
 npm run test:all  # las dos capas
 ```
 
-No hay lint ni CI. `npm test` corre `node --test` sobre `src/lib/*.test.js`:
+No hay lint. `npm test` corre `node --test` sobre `src/lib/*.test.js`:
 `sanitizeSettings`, `randomSpinDuration`, `secureRandomIndex`, `sanitizeWinners` y
 los helpers del stream y de color. No hay DOM ni navegador en esos tests, así que
 componentes y animaciones se verifican a mano (ver abajo).
@@ -61,8 +61,10 @@ git.
 
 ## Docker
 
+Para probar cambios locales, compilá desde el repositorio:
+
 ```bash
-docker compose up -d --build
+docker compose -f compose.build.yaml up -d --build
 # http://localhost:8125
 ```
 
@@ -80,7 +82,7 @@ La imagen es multi-etapa:
 | build | `node:24-alpine` | `npm ci` y `npm run build` |
 | runtime | `nginx:1.27-alpine` | Sirve `dist/` con `nginx.conf` |
 
-Tiene healthcheck cada 30 s contra `GET /healthz`, así que `docker compose ps` debe
+Tiene healthcheck cada 30 s contra `GET /healthz`, así que `docker compose -f compose.build.yaml ps` debe
 mostrar `healthy`. El contenedor se llama `ruleta-de-rifas` y publica `8125:80`.
 
 Cambiar sólo documentación no requiere rebuild; cambiar `src/` sí.
@@ -90,7 +92,7 @@ Cambiar sólo documentación no requiere rebuild; cambiar `src/` sí.
 Checklist mínima antes de dar algo por terminado:
 
 - [ ] `npm run build` sin errores ni warnings nuevos.
-- [ ] `docker compose up -d --build` y `docker compose ps` en `healthy`.
+- [ ] `docker compose -f compose.build.yaml up -d --build` y `docker compose -f compose.build.yaml ps` en `healthy`.
 - [ ] Un giro completo revela un ganador y lo registra **una sola vez**.
 - [ ] La configuración sobrevive a recargar.
 - [ ] Si tocaste el modo stream: la ventana sigue a la pestaña de control y no
@@ -127,6 +129,14 @@ Con Playwright (o el navegador a mano) se puede comprobar mucho sin mirar a ojo:
 
 ## Deploy
 
-No hay CI ni pipeline: el deploy es el build local más `docker compose up -d
---build` en la máquina destino. Si el puerto 8125 está ocupado, cambiá el mapeo en
-`docker-compose.yml`.
+Para usar la imagen publicada seguí el [README](../README.md#levantar-con-docker-compose).
+`compose.yaml` descarga la imagen; `compose.build.yaml` compila el código local.
+
+Para publicar desde `main`, en GitHub elegí **Actions → Publish image → Run workflow**.
+El [workflow](../.github/workflows/publish.yml) usa el token temporal de GitHub
+para publicar `ghcr.io/mclitos/ruleta:latest`. Node compila el sitio estático en
+la arquitectura del constructor. Buildx lo copia a las imágenes de Nginx para
+`linux/amd64` y `linux/arm64`, sin ejecutar binarios de la otra arquitectura.
+
+La primera vez, comprobá que el paquete sea público en **Package settings**.
+Verificá las plataformas con `docker buildx imagetools inspect ghcr.io/mclitos/ruleta:latest`.

@@ -8,12 +8,35 @@ celebra con confeti y fanfarria. No hay backend: la configuración se guarda en
 Sirve para rifas en streaming o en una pantalla grande, con una **ventana de
 stream** sin controles pensada para OBS o un segundo monitor.
 
-## Camino rápido
+## Levantar con Docker Compose
 
-1. Levantá la app: `docker compose up --build -d` → <http://localhost:8125>
-2. **Configurar**: pegá los participantes, un nombre por línea, y guardá.
-3. **Girar ruleta** (o barra espaciadora).
-4. Verificá: el ganador queda en la fila del centro, aparece en el bloque de
+Con Docker y Compose en Linux **x86-64 (amd64)** o **ARM64**, descargá
+[compose.yaml](compose.yaml) en una carpeta vacía. No necesitás clonar el
+repositorio, instalar Node ni elegir la arquitectura: Docker selecciona la
+variante de `ghcr.io/mclitos/ruleta:latest` para tu equipo.
+
+```bash
+curl -fsSLO https://raw.githubusercontent.com/mclitos/ruleta/main/compose.yaml
+docker compose up -d
+docker compose ps
+```
+
+Abrí <http://localhost:8125> o usá la dirección del servidor. Si el puerto está
+ocupado, cambiá el primer número de `8125:80`. No se requieren volúmenes:
+la lista y el historial quedan en cada navegador, no en el contenedor.
+
+Para actualizar, ejecutá `docker compose pull` y después `docker compose up -d`.
+Para detener y retirar el contenedor, usá `docker compose down`.
+
+Para compilar desde el código fuente, usá
+`docker compose -f compose.build.yaml up -d --build` en la raíz del repositorio
+en lugar del comando de despliegue. Ambos usan el mismo puerto por defecto.
+
+## Primer sorteo
+
+1. **Agregar participantes**: pegá un nombre por línea y guardá. La lista empieza vacía; **Lista demo** es opcional.
+2. **Girar ruleta** (o barra espaciadora).
+3. Verificá: el ganador queda en la fila del centro, aparece en el bloque de
    arriba y se suma al historial con su hora.
 
 ## Qué hace
@@ -58,7 +81,7 @@ sirven desde el propio bundle, así que no hay pedidos a Google Fonts.
 
 - [ ] `npm test` y `npm run test:e2e` terminan en verde.
 - [ ] `npm run build` termina sin errores.
-- [ ] `docker compose up -d --build` deja el contenedor `healthy`.
+- [ ] `docker compose -f compose.build.yaml up -d --build` deja el contenedor `healthy`.
 - [ ] En `http://localhost:8125` el giro revela un ganador y lo registra una sola vez.
 - [ ] La configuración y el historial sobreviven a recargar la página.
 - [ ] Si tocaste el modo stream, la ventana sigue a la pestaña de control.

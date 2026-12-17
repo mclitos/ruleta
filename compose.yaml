@@ -1,0 +1,6 @@
+services:
+  ruleta:
+    image: ghcr.io/mclitos/ruleta:latest
+    ports:
+      - "8125:80"
+    restart: unless-stopped
