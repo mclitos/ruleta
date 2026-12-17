@@ -10,13 +10,31 @@ stream** sin controles pensada para OBS o un segundo monitor.
 
 ## Levantar con Docker Compose
 
-Con Docker y Compose en Linux **x86-64 (amd64)** o **ARM64**, descargá
-[compose.yaml](compose.yaml) en una carpeta vacía. No necesitás clonar el
-repositorio, instalar Node ni elegir la arquitectura: Docker selecciona la
-variante de `ghcr.io/mclitos/ruleta:latest` para tu equipo.
+### Usar la imagen publicada sin compilar
+
+Solo necesitás Docker con Compose. Docker selecciona la imagen para Linux
+**x86-64 (amd64)** o **ARM64** sin que tengas que clonar el repositorio ni instalar Node.
+
+En una carpeta vacía, creá un archivo `compose.yaml` con este contenido:
+
+```yaml
+services:
+  ruleta:
+    image: ghcr.io/mclitos/ruleta:latest
+    ports:
+      - "8125:80"
+    restart: unless-stopped
+```
+
+Si preferís descargar el [mismo archivo](compose.yaml) en lugar de copiarlo, ejecutá:
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/mclitos/ruleta/main/compose.yaml
+```
+
+Desde la carpeta donde guardaste el archivo, levantá la ruleta:
+
+```bash
 docker compose up -d
 docker compose ps
 ```
@@ -28,7 +46,9 @@ la lista y el historial quedan en cada navegador, no en el contenedor.
 Para actualizar, ejecutá `docker compose pull` y después `docker compose up -d`.
 Para detener y retirar el contenedor, usá `docker compose down`.
 
-Para compilar desde el código fuente, usá
+### Alternativa: compilar desde el código fuente
+
+Si querés probar cambios locales, usá
 `docker compose -f compose.build.yaml up -d --build` en la raíz del repositorio
 en lugar del comando de despliegue. Ambos usan el mismo puerto por defecto.
 
@@ -43,7 +63,7 @@ en lugar del comando de despliegue. Ambos usan el mismo puerto por defecto.
 
 | Área | Qué resuelve |
 | --- | --- |
-| Reel | Cinco nombres visibles. Durante el giro ninguna fila se destaca; al frenar, el ganador aparece en rojo con borde dorado. El modo stream conserva sus barras de colores |
+| Reel | Cinco nombres visibles. Durante el giro ninguna fila se destaca; al frenar, el ganador aparece en rojo con borde dorado. El modo stream usa el mismo rodillo Casino sin controles ni historial |
 | Sorteo | Ganador elegido con `crypto.getRandomValues` y rechazo de muestras; nada de `Math.random` en la selección |
 | Duración | Rango configurable (1–15 s, pasos de 0,5 s); cada giro sortea un tiempo adentro |
 | Ambientación | Tema claro/oscuro, paleta con presets (hasta 12 colores), sonidos sintetizados, confeti |

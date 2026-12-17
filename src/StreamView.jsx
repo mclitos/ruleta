@@ -148,7 +148,7 @@ export default function StreamView() {
     >
       {background === 'solid' ? <Background /> : null}
 
-      <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center gap-5 px-6 py-6 sm:gap-6 sm:py-8">
+      <div className="relative z-10 mx-auto flex w-full max-w-[948px] flex-1 flex-col items-center justify-center gap-[clamp(0.5rem,2dvh,1.5rem)] px-4 py-3 sm:px-6">
         <Logo
           title={settings.title}
           slogan={settings.slogan}
@@ -159,23 +159,24 @@ export default function StreamView() {
 
         {/* Status lives above the reel and doubles as the winner heading, so the
             space is reserved once and never shifts between states. */}
-        <div className="min-h-[5.5rem] text-center">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.3em] text-accent">
+        <div className="w-full min-h-[5.5rem] text-center">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.3em] text-ink-soft">
             {revealed ? 'Ganador' : spinning ? 'Sorteando' : 'Ruleta de rifas'}
           </p>
           {revealed ? (
-            <h1 className="mt-2 text-balance font-display text-4xl leading-tight tracking-tight text-ink sm:text-5xl">
+            <h1 className="mt-2 font-display text-[clamp(1.75rem,3vw,2.875rem)] leading-tight tracking-tight text-[#8e1f3f] [overflow-wrap:anywhere] dark:text-accent">
               {lastWinner}
             </h1>
           ) : (
-            <p className="mt-2 text-balance font-display text-2xl leading-tight tracking-tight text-ink sm:text-3xl">
+            <p className="mt-2 font-display text-[clamp(1.75rem,3vw,2.875rem)] leading-tight tracking-tight text-ink">
               {spinning ? 'Que gire la suerte' : 'Listo para sortear'}
             </p>
           )}
         </div>
 
-        <div className="w-full max-w-xl">
+        <div className="stream-reel w-full">
           <Reel
+            casino
             round={round}
             participants={settings.participants}
             palette={settings.palette}
@@ -183,9 +184,6 @@ export default function StreamView() {
             revealed={revealed}
             onComplete={handleComplete}
             rows={5}
-            barHeight={62}
-            barGap={9}
-            compact
           />
         </div>
       </div>

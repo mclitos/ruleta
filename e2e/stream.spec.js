@@ -9,12 +9,34 @@ test.describe('ventana de stream', () => {
     await expect(stream.getByText('Listo para sortear')).toBeVisible();
 
     await spin(page);
+    await expect(stream.getByText('Que gire la suerte')).toBeVisible();
+    const highlighted = stream.locator('[data-reel-row].casino-center');
+    expect(await highlighted.count()).toBe(0);
     await expectWinnerCount(page, 1);
     const name = await settledWinner(page);
 
     await expect(stream.getByRole('heading', { level: 1 })).toHaveText(name);
     await expect(winnerStatus(stream)).toHaveText(`Ganador: ${name}`);
+    await expect(highlighted).toHaveText(name);
+    await expect(highlighted).toBeInViewport({ ratio: 0.99 });
   });
+
+  for (const [query, color] of [
+    ['', 'rgb(244, 241, 234)'],
+    ['&bg=transparent', 'rgba(0, 0, 0, 0)'],
+    ['&bg=green', 'rgb(0, 177, 64)'],
+  ]) {
+    test(`muestra cinco filas Casino y conserva el fondo ${query || 'del tema'}`, async ({ page, context }) => {
+      await openApp(page, { theme: 'light' });
+      const stream = await context.newPage();
+      await stream.setViewportSize({ width: 960, height: 540 });
+      await stream.goto(`/?view=stream${query}`);
+      await expect(stream.locator('body')).toHaveCSS('background-color', color);
+      const rows = stream.locator('[data-reel-row]');
+      await expect(rows).toHaveCount(5);
+      for (const row of await rows.all()) await expect(row).toBeInViewport({ ratio: 0.99 });
+    });
+  }
 
   test('es sólo lectura: no escribe localStorage y no ofrece girar', async ({ page, context }) => {
     await openApp(page);

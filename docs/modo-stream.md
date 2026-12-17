@@ -67,16 +67,13 @@ muestra.
 
 ## Diferencias visuales con la pestaña de control
 
-| Detalle | Control | Stream |
-| --- | --- | --- |
-| Filas visibles del reel | 3 | 5 |
-| Alto de barra | 90 px | 62 px |
-| Tipografía de nombres | Más grande | Compacta |
-| Estado del sorteo | Bloque arriba del reel | El mismo bloque, misma altura reservada |
+Ambas ventanas muestran el rodillo Casino de cinco filas. Durante el giro ninguna
+fila se destaca. Al frenar, el ganador queda centrado en rojo con borde dorado
+y su nombre aparece arriba del rodillo.
 
-El estado («Listo para sortear», «Que gire la suerte», el nombre del ganador) vive
-**arriba** del reel, con la altura reservada desde el inicio: el reel no salta al
-revelar y no hay texto debajo.
+En el stream, las filas se adaptan a la altura de la captura. Se conservan el
+título, la frase y el logo configurados, sin botones ni historial. El fondo
+normal, transparente o de croma se elige al abrir la ventana.
 
 ## OBS
 

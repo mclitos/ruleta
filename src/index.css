@@ -139,6 +139,15 @@
     height: calc(var(--rows) * var(--row-height));
   }
 
+  /* Keep all five rows inside short capture windows. */
+  .stream-reel .casino-window {
+    --row-height: min(12dvh, clamp(62px, 6vw, 88px));
+  }
+
+  .stream-reel .casino-row {
+    line-height: 1.1;
+  }
+
   .casino-strip {
     transform: translateY(calc((var(--offset) / var(--step) + (var(--rows) - 1) / 2) * var(--row-height)));
   }

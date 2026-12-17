@@ -22,7 +22,7 @@ src/
   index.css                Tailwind, tokens, fondos del stream
   components/
     Header.jsx             marca, logo, tema, sonido, accesos a modales
-    Reel.jsx               tira animada, control Casino y vista clásica de stream
+    Reel.jsx               rodillo Casino compartido por el control y el stream
     SpinControls.jsx       botón principal y acciones secundarias
     WinnersPanel.jsx       tarjetas por ronda, copiar y borrar
     SetupModal.jsx         configuración completa (identidad, participantes, paleta, ambiente)
